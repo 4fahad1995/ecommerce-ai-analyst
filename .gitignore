@@ -6,3 +6,5 @@ data/clean/
 __pycache__/
 .venv/
 .idea/
+*.ipynb
+.ipynb_checkpoints/
