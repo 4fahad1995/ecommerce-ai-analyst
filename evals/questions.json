@@ -1,0 +1,293 @@
+[
+  {
+    "id": "count_rows",
+    "question": "How many order lines are in the dataset?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders",
+    "expected_result": [
+      [
+        128969
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "count_orders",
+    "question": "How many distinct orders are there?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(DISTINCT order_id) FROM orders",
+    "expected_result": [
+      [
+        120378
+      ]
+    ],
+    "notes": "Orders vs order lines: must use COUNT(DISTINCT order_id)."
+  },
+  {
+    "id": "avg_amount",
+    "question": "What is the average order line amount in INR?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT ROUND(AVG(amount),2) FROM orders",
+    "expected_result": [
+      [
+        648.56
+      ]
+    ],
+    "notes": "AVG ignores NULL amounts; 0 amounts are included."
+  },
+  {
+    "id": "total_revenue",
+    "question": "What is the total amount across all order lines in INR?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT ROUND(SUM(amount),2) FROM orders",
+    "expected_result": [
+      [
+        78590043.3
+      ]
+    ],
+    "notes": "Includes cancelled lines (their amount is mostly NULL)."
+  },
+  {
+    "id": "delivered_lines",
+    "question": "How many order lines have been delivered?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Delivered'",
+    "expected_result": [
+      [
+        28769
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cancelled_orders",
+    "question": "How many distinct orders contain a cancelled line?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE status_group = 'Cancelled'",
+    "expected_result": [
+      [
+        17185
+      ]
+    ],
+    "notes": "Distinct orders, not lines."
+  },
+  {
+    "id": "returned_lines",
+    "question": "How many order lines were returned?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Returned'",
+    "expected_result": [
+      [
+        2109
+      ]
+    ],
+    "notes": "Returned groups three raw statuses."
+  },
+  {
+    "id": "lost_damaged",
+    "question": "How many order lines were lost or damaged?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Lost or damaged'",
+    "expected_result": [
+      [
+        6
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "top_state_lines",
+    "question": "Which state has the most order lines, and how many?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ship_state, COUNT(*) AS n FROM orders GROUP BY 1 ORDER BY n DESC LIMIT 1",
+    "expected_result": [
+      [
+        "MAHARASHTRA",
+        22259
+      ]
+    ],
+    "notes": "Depends on merged state spellings."
+  },
+  {
+    "id": "rajasthan_lines",
+    "question": "How many order lines were shipped to Rajasthan?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'RAJASTHAN'",
+    "expected_result": [
+      [
+        2718
+      ]
+    ],
+    "notes": "Spelling variants RAJSHTHAN, RAJSTHAN and RJ must already be merged."
+  },
+  {
+    "id": "delhi_lines",
+    "question": "How many order lines were shipped to Delhi?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'DELHI'",
+    "expected_result": [
+      [
+        7048
+      ]
+    ],
+    "notes": "NEW DELHI merged into DELHI."
+  },
+  {
+    "id": "top_category_rev",
+    "question": "Which category has the highest total amount, and what is it?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT category, ROUND(SUM(amount),2) AS total FROM orders GROUP BY 1 ORDER BY total DESC LIMIT 1",
+    "expected_result": [
+      [
+        "Set",
+        39202022.03
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "month_april_lines",
+    "question": "How many order lines were placed in April 2022?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE date >= DATE '2022-04-01' AND date < DATE '2022-05-01'",
+    "expected_result": [
+      [
+        49065
+      ]
+    ],
+    "notes": "Date filtering needs a real DATE column."
+  },
+  {
+    "id": "b2b_lines",
+    "question": "How many order lines are business-to-business?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE b2b = TRUE",
+    "expected_result": [
+      [
+        871
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "easyship_lines",
+    "question": "How many order lines were fulfilled by Easy Ship?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE fulfilled_by = 'Easy Ship'",
+    "expected_result": [
+      [
+        39277
+      ]
+    ],
+    "notes": "Not Applicable means Amazon-fulfilled."
+  },
+  {
+    "id": "null_amount",
+    "question": "How many order lines have a missing amount?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE amount IS NULL",
+    "expected_result": [
+      [
+        7792
+      ]
+    ],
+    "notes": "Missing is NULL, not 0."
+  },
+  {
+    "id": "zero_amount_nc",
+    "question": "How many non-cancelled order lines have an amount of exactly 0?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE amount = 0 AND status_group <> 'Cancelled'",
+    "expected_result": [
+      [
+        2343
+      ]
+    ],
+    "notes": "Zero amounts are suspect pricing data."
+  },
+  {
+    "id": "units_sold",
+    "question": "How many units were sold in total (sum of qty)?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT SUM(qty) FROM orders",
+    "expected_result": [
+      [
+        116646
+      ]
+    ],
+    "notes": "Cancelled lines have qty 0, so cancellations are excluded automatically."
+  },
+  {
+    "id": "avg_amount_delivered",
+    "question": "What is the average amount for delivered order lines?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ROUND(AVG(amount),2) FROM orders WHERE status_group = 'Delivered'",
+    "expected_result": [
+      [
+        648.48
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "no_promo_pct",
+    "question": "What percentage of order lines had no promotion?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ROUND(100.0*COUNT(*) FILTER (WHERE promotion_ids = 'No Promotion')/COUNT(*),2) FROM orders",
+    "expected_result": [
+      [
+        38.11
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "return_rate_state",
+    "question": "Among the 5 states with the most order lines, which has the highest share of returned lines, and what is the percentage?",
+    "difficulty": "hard",
+    "reference_sql": "WITH top5 AS (SELECT ship_state FROM orders GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 5)\nSELECT ship_state, ROUND(100.0*COUNT(*) FILTER (WHERE status_group='Returned')/COUNT(*),2) AS pct\nFROM orders WHERE ship_state IN (SELECT ship_state FROM top5) GROUP BY 1 ORDER BY pct DESC LIMIT 1",
+    "expected_result": [
+      [
+        "UTTAR PRADESH",
+        2.28
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "multi_line_orders",
+    "question": "How many orders contain more than one order line?",
+    "difficulty": "hard",
+    "reference_sql": "SELECT COUNT(*) FROM (SELECT order_id FROM orders GROUP BY 1 HAVING COUNT(*) > 1)",
+    "expected_result": [
+      [
+        6840
+      ]
+    ],
+    "notes": "Needs a subquery or HAVING."
+  },
+  {
+    "id": "expedited_share",
+    "question": "What percentage of order lines used Expedited shipping?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ROUND(100.0*COUNT(*) FILTER (WHERE ship_service_level='Expedited')/COUNT(*),2) FROM orders",
+    "expected_result": [
+      [
+        68.71
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "missing_pin",
+    "question": "How many order lines have a missing postal code?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE ship_postal_code = 0",
+    "expected_result": [
+      [
+        33
+      ]
+    ],
+    "notes": "0 means missing."
+  }
+]

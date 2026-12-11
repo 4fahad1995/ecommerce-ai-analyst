@@ -1,5 +1,8 @@
 .env
 data/raw/
+data/clean/
 *.duckdb
+*.duckdb.wal
 __pycache__/
 .venv/
+.idea/
