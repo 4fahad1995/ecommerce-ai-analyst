@@ -32,10 +32,29 @@ Source: [link and license]. Problems found and fixes: see
 - **Retry loop:** [how errors go back to the model]
 
 ## Evaluation
-[N] test questions with known answers.
-| Version | Accuracy |
-|---------|----------|
-| Baseline | [x]% |
+
+Scoring is by execution accuracy: the result of the agent's SQL must match the
+verified reference result. Two question sets:
+
+- **Dev set (24 questions):** used while tuning the prompt.
+- **Held-out set (22 questions):** written afterwards, with different wording and columns.
+
+| Prompt | Dev set | Held-out set |
+|--------|---------|--------------|
+| Bare (column names and types only) | 67-83% (4 runs) | 82% (1 run) |
+| Full (data dictionary + rules) | 100% | 100% |
+
+**What failed without the dictionary:** the generated queries ran without errors
+and returned confident wrong numbers (usually 0). Causes were data conventions the
+model cannot guess: state names stored in uppercase, `'Shipped - Delivered to Buyer'`
+versus the `status_group` value `'Delivered'`, no promotion stored as the text
+`'No Promotion'`, and a missing postal code stored as 0. A retry loop cannot catch
+these, because nothing raises an error.
+
+**Notes:** API rate-limit and server errors are retried and reported separately from
+wrong answers. Some dev-set bare runs included crashes counted as failures. The
+held-out set shares the dataset and some trap types with the dev set, and held-out
+bare was run once.
 
 ## Limitations
 [what it gets wrong, what you'd do next]
