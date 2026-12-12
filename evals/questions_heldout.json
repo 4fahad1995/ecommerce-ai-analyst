@@ -1,0 +1,272 @@
+[
+  {
+    "id": "h_units_may",
+    "question": "How many units were ordered in May 2022?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT SUM(qty) FROM orders WHERE date >= DATE '2022-05-01' AND date < DATE '2022-06-01'",
+    "expected_result": [
+      [
+        38009
+      ]
+    ],
+    "notes": "Units means SUM(qty), not row count."
+  },
+  {
+    "id": "h_fulfilment_top",
+    "question": "Which fulfilment method has more order lines, and how many?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT fulfilment, COUNT(*) AS n FROM orders GROUP BY 1 ORDER BY n DESC LIMIT 1",
+    "expected_result": [
+      [
+        "Amazon",
+        89692
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_b2b_orders",
+    "question": "How many distinct orders were placed by business customers?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE b2b = TRUE",
+    "expected_result": [
+      [
+        794
+      ]
+    ],
+    "notes": "Orders, not lines."
+  },
+  {
+    "id": "h_common_size",
+    "question": "What is the most common size ordered, by number of order lines?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT size, COUNT(*) AS n FROM orders GROUP BY 1 ORDER BY n DESC LIMIT 1",
+    "expected_result": [
+      [
+        "M",
+        22709
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_distinct_sku",
+    "question": "How many distinct SKUs appear in the data?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(DISTINCT sku) FROM orders",
+    "expected_result": [
+      [
+        7195
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_max_amount",
+    "question": "What is the highest amount on a single order line?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT MAX(amount) FROM orders",
+    "expected_result": [
+      [
+        5584.0
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_karnataka",
+    "question": "How many order lines have Karnataka as the delivery state?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'KARNATAKA'",
+    "expected_result": [
+      [
+        17325
+      ]
+    ],
+    "notes": "Data is uppercase."
+  },
+  {
+    "id": "h_top_city",
+    "question": "Which delivery city has the most order lines, and how many?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ship_city, COUNT(*) AS n FROM orders GROUP BY 1 ORDER BY n DESC LIMIT 1",
+    "expected_result": [
+      [
+        "BENGALURU",
+        11897
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_busiest_day",
+    "question": "On which date were the most order lines placed, and how many?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT date, COUNT(*) AS n FROM orders GROUP BY 1 ORDER BY n DESC LIMIT 1",
+    "expected_result": [
+      [
+        "2022-05-03",
+        2083
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_avg_qty_noncancel",
+    "question": "What is the average quantity per order line, excluding cancelled lines?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ROUND(AVG(qty),2) FROM orders WHERE status_group <> 'Cancelled'",
+    "expected_result": [
+      [
+        1.0
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_returned_mh",
+    "question": "How many returned order lines are there in Maharashtra?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Returned' AND ship_state = 'MAHARASHTRA'",
+    "expected_result": [
+      [
+        270
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_delivered_orders",
+    "question": "How many distinct orders contain a delivered line?",
+    "difficulty": "trap",
+    "reference_sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE status_group = 'Delivered'",
+    "expected_result": [
+      [
+        26566
+      ]
+    ],
+    "notes": "Orders, not lines."
+  },
+  {
+    "id": "h_promo_lines",
+    "question": "How many order lines had a promotion applied?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE promotion_ids <> 'No Promotion'",
+    "expected_result": [
+      [
+        79819
+      ]
+    ],
+    "notes": "No Promotion is a string, not NULL."
+  },
+  {
+    "id": "h_kurta_rev",
+    "question": "What is the total amount for Kurta lines, excluding cancelled lines?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ROUND(SUM(amount),2) FROM orders WHERE category = 'Kurta' AND status_group <> 'Cancelled'",
+    "expected_result": [
+      [
+        19425337.0
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_over_1000",
+    "question": "How many order lines have an amount above 1000?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE amount > 1000",
+    "expected_result": [
+      [
+        13331
+      ]
+    ],
+    "notes": "NULL amounts excluded automatically."
+  },
+  {
+    "id": "h_top_group_avg",
+    "question": "Which status group has the highest average amount, and what is it?",
+    "difficulty": "hard",
+    "reference_sql": "SELECT status_group, ROUND(AVG(amount),2) AS a FROM orders GROUP BY 1 ORDER BY a DESC LIMIT 1",
+    "expected_result": [
+      [
+        "Pending",
+        664.26
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_single_line_orders",
+    "question": "How many orders have exactly one order line?",
+    "difficulty": "hard",
+    "reference_sql": "SELECT COUNT(*) FROM (SELECT order_id FROM orders GROUP BY 1 HAVING COUNT(*) = 1)",
+    "expected_result": [
+      [
+        113538
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_categories",
+    "question": "How many distinct product categories are there?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(DISTINCT category) FROM orders",
+    "expected_result": [
+      [
+        9
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_b2b_pct",
+    "question": "What percentage of order lines are business-to-business?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ROUND(100.0*COUNT(*) FILTER (WHERE b2b)/COUNT(*),2) FROM orders",
+    "expected_result": [
+      [
+        0.68
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_top_state_rev",
+    "question": "Which delivery state has the highest total amount, and what is it?",
+    "difficulty": "medium",
+    "reference_sql": "SELECT ship_state, ROUND(SUM(amount),2) AS t FROM orders GROUP BY 1 ORDER BY t DESC LIMIT 1",
+    "expected_result": [
+      [
+        "MAHARASHTRA",
+        13334595.14
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_first_day",
+    "question": "How many order lines were placed on 31 March 2022?",
+    "difficulty": "easy",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE date = DATE '2022-03-31'",
+    "expected_result": [
+      [
+        171
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "h_unshipped_cancel",
+    "question": "Of the cancelled lines, how many show a courier status of Unshipped?",
+    "difficulty": "hard",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Cancelled' AND courier_status = 'Unshipped'",
+    "expected_result": [
+      [
+        5631
+      ]
+    ],
+    "notes": "Uses courier_status deliberately."
+  }
+]

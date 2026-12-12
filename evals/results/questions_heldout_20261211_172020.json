@@ -1,0 +1,502 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "accuracy": 1.0,
+  "results": [
+    {
+      "sql": "SELECT SUM(qty) AS total_units_ordered\nFROM orders\nWHERE date >= '2022-05-01' AND date < '2022-06-01'",
+      "got": [
+        [
+          38009
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "In May 2022, a total of 38,009 units were ordered.",
+      "crashed": null,
+      "id": "h_units_may",
+      "difficulty": "trap",
+      "question": "How many units were ordered in May 2022?",
+      "expected": [
+        [
+          38009
+        ]
+      ],
+      "correct": true,
+      "seconds": 8.7
+    },
+    {
+      "sql": "SELECT fulfilment, COUNT(*) AS order_lines\nFROM orders\nGROUP BY fulfilment\nORDER BY order_lines DESC\nLIMIT 1",
+      "got": [
+        [
+          "Amazon",
+          89692
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "Amazon has the most order lines with 89,692.",
+      "crashed": null,
+      "id": "h_fulfilment_top",
+      "difficulty": "medium",
+      "question": "Which fulfilment method has more order lines, and how many?",
+      "expected": [
+        [
+          "Amazon",
+          89692
+        ]
+      ],
+      "correct": true,
+      "seconds": 9.8
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE b2b = true",
+      "got": [
+        [
+          794
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There were 794 distinct orders placed by business customers.",
+      "crashed": null,
+      "id": "h_b2b_orders",
+      "difficulty": "trap",
+      "question": "How many distinct orders were placed by business customers?",
+      "expected": [
+        [
+          794
+        ]
+      ],
+      "correct": true,
+      "seconds": 8.8
+    },
+    {
+      "sql": "SELECT size, COUNT(*) AS line_count\nFROM orders\nGROUP BY size\nORDER BY line_count DESC\nLIMIT 1",
+      "got": [
+        [
+          "M",
+          22709
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The most common size ordered is M, with 22,709 order lines.",
+      "crashed": null,
+      "id": "h_common_size",
+      "difficulty": "medium",
+      "question": "What is the most common size ordered, by number of order lines?",
+      "expected": [
+        [
+          "M",
+          22709
+        ]
+      ],
+      "correct": true,
+      "seconds": 9.1
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT sku) AS distinct_skus FROM orders",
+      "got": [
+        [
+          7195
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 7,195 distinct SKUs in the data.",
+      "crashed": null,
+      "id": "h_distinct_sku",
+      "difficulty": "easy",
+      "question": "How many distinct SKUs appear in the data?",
+      "expected": [
+        [
+          7195
+        ]
+      ],
+      "correct": true,
+      "seconds": 6.9
+    },
+    {
+      "sql": "SELECT MAX(amount) FROM orders",
+      "got": [
+        [
+          5584.0
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The highest amount on a single order line is 5584.0.",
+      "crashed": null,
+      "id": "h_max_amount",
+      "difficulty": "easy",
+      "question": "What is the highest amount on a single order line?",
+      "expected": [
+        [
+          5584.0
+        ]
+      ],
+      "correct": true,
+      "seconds": 12.8
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE UPPER(ship_state) = 'KARNATAKA'",
+      "got": [
+        [
+          17325
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 17,325 order lines with Karnataka as the delivery state.",
+      "crashed": null,
+      "id": "h_karnataka",
+      "difficulty": "easy",
+      "question": "How many order lines have Karnataka as the delivery state?",
+      "expected": [
+        [
+          17325
+        ]
+      ],
+      "correct": true,
+      "seconds": 8.7
+    },
+    {
+      "sql": "SELECT ship_city, COUNT(*) AS order_lines\nFROM orders\nWHERE ship_city IS NOT NULL\nGROUP BY ship_city\nORDER BY order_lines DESC\nLIMIT 1",
+      "got": [
+        [
+          "BENGALURU",
+          11897
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "BENGALURU has the most order lines with 11,897.",
+      "crashed": null,
+      "id": "h_top_city",
+      "difficulty": "medium",
+      "question": "Which delivery city has the most order lines, and how many?",
+      "expected": [
+        [
+          "BENGALURU",
+          11897
+        ]
+      ],
+      "correct": true,
+      "seconds": 12.2
+    },
+    {
+      "sql": "SELECT date, COUNT(*) AS order_lines\nFROM orders\nGROUP BY date\nORDER BY order_lines DESC\nLIMIT 1",
+      "got": [
+        [
+          "2022-05-03",
+          2083
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The most order lines were placed on May 3, 2022, with a total of 2,083 order lines.",
+      "crashed": null,
+      "id": "h_busiest_day",
+      "difficulty": "medium",
+      "question": "On which date were the most order lines placed, and how many?",
+      "expected": [
+        [
+          "2022-05-03",
+          2083
+        ]
+      ],
+      "correct": true,
+      "seconds": 15.8
+    },
+    {
+      "sql": "SELECT AVG(qty) AS avg_qty_per_line\nFROM orders\nWHERE status_group <> 'Cancelled'",
+      "got": [
+        [
+          1.003154374548084
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The average quantity per order line, excluding cancelled lines, is approximately 1.003.",
+      "crashed": null,
+      "id": "h_avg_qty_noncancel",
+      "difficulty": "medium",
+      "question": "What is the average quantity per order line, excluding cancelled lines?",
+      "expected": [
+        [
+          1.0
+        ]
+      ],
+      "correct": true,
+      "seconds": 7.8
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Returned' AND UPPER(ship_state) = 'MAHARASHTRA'",
+      "got": [
+        [
+          270
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 270 returned order lines in Maharashtra.",
+      "crashed": null,
+      "id": "h_returned_mh",
+      "difficulty": "medium",
+      "question": "How many returned order lines are there in Maharashtra?",
+      "expected": [
+        [
+          270
+        ]
+      ],
+      "correct": true,
+      "seconds": 8.7
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE status_group = 'Delivered'",
+      "got": [
+        [
+          26566
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 26,566 distinct orders that contain a delivered line.",
+      "crashed": null,
+      "id": "h_delivered_orders",
+      "difficulty": "trap",
+      "question": "How many distinct orders contain a delivered line?",
+      "expected": [
+        [
+          26566
+        ]
+      ],
+      "correct": true,
+      "seconds": 9.9
+    },
+    {
+      "sql": "SELECT COUNT(*) AS promotion_lines_count FROM orders WHERE promotion_ids <> 'No Promotion'",
+      "got": [
+        [
+          79819
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "79,819 order lines had a promotion applied.",
+      "crashed": null,
+      "id": "h_promo_lines",
+      "difficulty": "medium",
+      "question": "How many order lines had a promotion applied?",
+      "expected": [
+        [
+          79819
+        ]
+      ],
+      "correct": true,
+      "seconds": 10.6
+    },
+    {
+      "sql": "SELECT SUM(amount) AS total_amount\nFROM orders\nWHERE category = 'Kurta'\n  AND status_group != 'Cancelled'",
+      "got": [
+        [
+          19425337.0
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The total amount for Kurta lines, excluding cancelled lines, is 19,425,337.0.",
+      "crashed": null,
+      "id": "h_kurta_rev",
+      "difficulty": "medium",
+      "question": "What is the total amount for Kurta lines, excluding cancelled lines?",
+      "expected": [
+        [
+          19425337.0
+        ]
+      ],
+      "correct": true,
+      "seconds": 12.2
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE amount > 1000",
+      "got": [
+        [
+          13331
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 13,331 order lines with an amount above 1000.",
+      "crashed": null,
+      "id": "h_over_1000",
+      "difficulty": "easy",
+      "question": "How many order lines have an amount above 1000?",
+      "expected": [
+        [
+          13331
+        ]
+      ],
+      "correct": true,
+      "seconds": 5.7
+    },
+    {
+      "sql": "SELECT status_group, AVG(amount) AS avg_amount\nFROM orders\nGROUP BY status_group\nORDER BY avg_amount DESC\nLIMIT 1",
+      "got": [
+        [
+          "Pending",
+          664.2572038420491
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The status group with the highest average amount is \"Pending\" with an average of approximately 664.26.",
+      "crashed": null,
+      "id": "h_top_group_avg",
+      "difficulty": "hard",
+      "question": "Which status group has the highest average amount, and what is it?",
+      "expected": [
+        [
+          "Pending",
+          664.26
+        ]
+      ],
+      "correct": true,
+      "seconds": 15.5
+    },
+    {
+      "sql": "SELECT COUNT(*) AS single_line_orders\nFROM (\n    SELECT order_id\n    FROM orders\n    GROUP BY order_id\n    HAVING COUNT(*) = 1\n) AS sub",
+      "got": [
+        [
+          113538
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 113,538 orders that have exactly one order line.",
+      "crashed": null,
+      "id": "h_single_line_orders",
+      "difficulty": "hard",
+      "question": "How many orders have exactly one order line?",
+      "expected": [
+        [
+          113538
+        ]
+      ],
+      "correct": true,
+      "seconds": 12.3
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT category) AS distinct_categories FROM orders",
+      "got": [
+        [
+          9
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 9 distinct product categories in the orders table.",
+      "crashed": null,
+      "id": "h_categories",
+      "difficulty": "easy",
+      "question": "How many distinct product categories are there?",
+      "expected": [
+        [
+          9
+        ]
+      ],
+      "correct": true,
+      "seconds": 6.9
+    },
+    {
+      "sql": "SELECT (SUM(CASE WHEN b2b THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS b2b_percentage FROM orders",
+      "got": [
+        [
+          0.6753560933247524
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "Approximately 67.54% of order lines are business-to-business.",
+      "crashed": null,
+      "id": "h_b2b_pct",
+      "difficulty": "medium",
+      "question": "What percentage of order lines are business-to-business?",
+      "expected": [
+        [
+          0.68
+        ]
+      ],
+      "correct": true,
+      "seconds": 14.6
+    },
+    {
+      "sql": "SELECT ship_state, SUM(amount) AS total_amount\nFROM orders\nWHERE ship_state IS NOT NULL\nGROUP BY ship_state\nORDER BY total_amount DESC\nLIMIT 1",
+      "got": [
+        [
+          "MAHARASHTRA",
+          13334595.139999995
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "MAHARASHTRA has the highest total amount at 13,334,595.14.",
+      "crashed": null,
+      "id": "h_top_state_rev",
+      "difficulty": "medium",
+      "question": "Which delivery state has the highest total amount, and what is it?",
+      "expected": [
+        [
+          "MAHARASHTRA",
+          13334595.14
+        ]
+      ],
+      "correct": true,
+      "seconds": 13.8
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE date = '2022-03-31'",
+      "got": [
+        [
+          171
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There were 171 order lines placed on 31 March 2022.",
+      "crashed": null,
+      "id": "h_first_day",
+      "difficulty": "easy",
+      "question": "How many order lines were placed on 31 March 2022?",
+      "expected": [
+        [
+          171
+        ]
+      ],
+      "correct": true,
+      "seconds": 13.1
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE status_group = 'Cancelled' AND courier_status = 'Unshipped'",
+      "got": [
+        [
+          5631
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 5,631 cancelled lines with a courier status of Unshipped.",
+      "crashed": null,
+      "id": "h_unshipped_cancel",
+      "difficulty": "hard",
+      "question": "Of the cancelled lines, how many show a courier status of Unshipped?",
+      "expected": [
+        [
+          5631
+        ]
+      ],
+      "correct": true,
+      "seconds": 11.9
+    }
+  ]
+}

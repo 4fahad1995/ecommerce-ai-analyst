@@ -110,7 +110,7 @@
   },
   {
     "id": "rajasthan_lines",
-    "question": "How many order lines were shipped to Rajasthan?",
+    "question": "How many order lines have Rajasthan as the delivery state?",
     "difficulty": "trap",
     "reference_sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'RAJASTHAN'",
     "expected_result": [
@@ -122,7 +122,7 @@
   },
   {
     "id": "delhi_lines",
-    "question": "How many order lines were shipped to Delhi?",
+    "question": "How many order lines have Delhi as the delivery state?",
     "difficulty": "trap",
     "reference_sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'DELHI'",
     "expected_result": [

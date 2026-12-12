@@ -1,0 +1,541 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "variant": "bare",
+  "accuracy": 0.8333333333333334,
+  "results": [
+    {
+      "sql": "SELECT COUNT(*) AS total_order_lines FROM orders",
+      "got": [
+        [
+          128969
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 128,969 order lines in the dataset.",
+      "crashed": null,
+      "id": "count_rows",
+      "difficulty": "easy",
+      "question": "How many order lines are in the dataset?",
+      "expected": [
+        [
+          128969
+        ]
+      ],
+      "correct": true,
+      "seconds": 2.8
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM orders",
+      "got": [
+        [
+          120378
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 120,378 distinct orders.",
+      "crashed": null,
+      "id": "count_orders",
+      "difficulty": "trap",
+      "question": "How many distinct orders are there?",
+      "expected": [
+        [
+          120378
+        ]
+      ],
+      "correct": true,
+      "seconds": 5.3
+    },
+    {
+      "sql": "SELECT AVG(amount) FROM orders WHERE currency = 'INR'",
+      "got": [
+        [
+          648.555776261171
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The average order line amount in INR is 648.555776261171.",
+      "crashed": null,
+      "id": "avg_amount",
+      "difficulty": "trap",
+      "question": "What is the average order line amount in INR?",
+      "expected": [
+        [
+          648.56
+        ]
+      ],
+      "correct": true,
+      "seconds": 114.0
+    },
+    {
+      "sql": "SELECT SUM(amount) FROM orders WHERE UPPER(currency) = 'INR'",
+      "got": [
+        [
+          78590043.29999992
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The total amount across all order lines in INR is 78,590,043.30 INR.",
+      "crashed": null,
+      "id": "total_revenue",
+      "difficulty": "easy",
+      "question": "What is the total amount across all order lines in INR?",
+      "expected": [
+        [
+          78590043.3
+        ]
+      ],
+      "correct": true,
+      "seconds": 13.7
+    },
+    {
+      "sql": "SELECT COUNT(*) AS delivered_order_lines\nFROM orders\nWHERE status_group ILIKE 'delivered' OR status ILIKE 'delivered'",
+      "got": [
+        [
+          28769
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 28,769 order lines that have been delivered.",
+      "crashed": null,
+      "id": "delivered_lines",
+      "difficulty": "easy",
+      "question": "How many order lines have been delivered?",
+      "expected": [
+        [
+          28769
+        ]
+      ],
+      "correct": true,
+      "seconds": 13.8
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE lower(status) = 'cancelled'",
+      "got": [
+        [
+          17185
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "17185 distinct orders contain a cancelled line.",
+      "crashed": null,
+      "id": "cancelled_orders",
+      "difficulty": "trap",
+      "question": "How many distinct orders contain a cancelled line?",
+      "expected": [
+        [
+          17185
+        ]
+      ],
+      "correct": true,
+      "seconds": 103.8
+    },
+    {
+      "sql": "SELECT COUNT(*) AS returned_order_lines\nFROM orders\nWHERE LOWER(status_group) = 'returned' OR LOWER(status) = 'returned'",
+      "got": [
+        [
+          2109
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "2109 order lines were returned.",
+      "crashed": null,
+      "id": "returned_lines",
+      "difficulty": "medium",
+      "question": "How many order lines were returned?",
+      "expected": [
+        [
+          2109
+        ]
+      ],
+      "correct": true,
+      "seconds": 103.9
+    },
+    {
+      "sql": "SELECT COUNT(*) AS lost_or_damaged_lines\nFROM orders\nWHERE status ILIKE '%lost%' \n   OR status ILIKE '%damaged%'\n   OR courier_status ILIKE '%lost%'\n   OR courier_status ILIKE '%damaged%'\n   OR status_group ILIKE '%lost%'\n   OR status_group ILIKE '%damaged%'",
+      "got": [
+        [
+          6
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There were 6 order lines that were lost or damaged.",
+      "crashed": null,
+      "id": "lost_damaged",
+      "difficulty": "easy",
+      "question": "How many order lines were lost or damaged?",
+      "expected": [
+        [
+          6
+        ]
+      ],
+      "correct": true,
+      "seconds": 13.3
+    },
+    {
+      "sql": "SELECT ship_state, COUNT(*) AS order_lines\nFROM orders\nGROUP BY ship_state\nORDER BY order_lines DESC\nLIMIT 1",
+      "got": [
+        [
+          "MAHARASHTRA",
+          22259
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "MAHARASHTRA has the most order lines with 22,259.",
+      "crashed": null,
+      "id": "top_state_lines",
+      "difficulty": "medium",
+      "question": "Which state has the most order lines, and how many?",
+      "expected": [
+        [
+          "MAHARASHTRA",
+          22259
+        ]
+      ],
+      "correct": true,
+      "seconds": 7.2
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'Rajasthan'",
+      "got": [
+        [
+          0
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 0 order lines with Rajasthan as the delivery state.",
+      "crashed": null,
+      "id": "rajasthan_lines",
+      "difficulty": "trap",
+      "question": "How many order lines have Rajasthan as the delivery state?",
+      "expected": [
+        [
+          2718
+        ]
+      ],
+      "correct": false,
+      "seconds": 108.4
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE ship_state = 'Delhi'",
+      "got": [
+        [
+          0
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 0 order lines with Delhi as the delivery state.",
+      "crashed": null,
+      "id": "delhi_lines",
+      "difficulty": "trap",
+      "question": "How many order lines have Delhi as the delivery state?",
+      "expected": [
+        [
+          7048
+        ]
+      ],
+      "correct": false,
+      "seconds": 57.4
+    },
+    {
+      "sql": "SELECT category, SUM(amount) AS total_amount\nFROM orders\nGROUP BY category\nORDER BY total_amount DESC\nLIMIT 1",
+      "got": [
+        [
+          "Set",
+          39202022.029999904
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The category with the highest total amount is \"Set\" with a total of 39202022.03.",
+      "crashed": null,
+      "id": "top_category_rev",
+      "difficulty": "medium",
+      "question": "Which category has the highest total amount, and what is it?",
+      "expected": [
+        [
+          "Set",
+          39202022.03
+        ]
+      ],
+      "correct": true,
+      "seconds": 22.1
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE date >= DATE '2022-04-01' AND date < DATE '2022-05-01'",
+      "got": [
+        [
+          49065
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There were 49,065 order lines placed in April 2022.",
+      "crashed": null,
+      "id": "month_april_lines",
+      "difficulty": "medium",
+      "question": "How many order lines were placed in April 2022?",
+      "expected": [
+        [
+          49065
+        ]
+      ],
+      "correct": true,
+      "seconds": 104.7
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE b2b",
+      "got": [
+        [
+          871
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 871 business-to-business order lines.",
+      "crashed": null,
+      "id": "b2b_lines",
+      "difficulty": "easy",
+      "question": "How many order lines are business-to-business?",
+      "expected": [
+        [
+          871
+        ]
+      ],
+      "correct": true,
+      "seconds": 10.7
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE fulfilled_by = 'Easy Ship'",
+      "got": [
+        [
+          39277
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There were 39,277 order lines fulfilled by Easy Ship.",
+      "crashed": null,
+      "id": "easyship_lines",
+      "difficulty": "easy",
+      "question": "How many order lines were fulfilled by Easy Ship?",
+      "expected": [
+        [
+          39277
+        ]
+      ],
+      "correct": true,
+      "seconds": 126.7
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE amount IS NULL",
+      "got": [
+        [
+          7792
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 7,792 order lines with a missing amount.",
+      "crashed": null,
+      "id": "null_amount",
+      "difficulty": "trap",
+      "question": "How many order lines have a missing amount?",
+      "expected": [
+        [
+          7792
+        ]
+      ],
+      "correct": true,
+      "seconds": 67.1
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM orders WHERE amount = 0 AND status_group <> 'Cancelled'",
+      "got": [
+        [
+          2343
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 2,343 non-cancelled order lines with an amount of exactly 0.",
+      "crashed": null,
+      "id": "zero_amount_nc",
+      "difficulty": "trap",
+      "question": "How many non-cancelled order lines have an amount of exactly 0?",
+      "expected": [
+        [
+          2343
+        ]
+      ],
+      "correct": true,
+      "seconds": 15.5
+    },
+    {
+      "sql": "SELECT SUM(qty) AS total_units_sold FROM orders",
+      "got": [
+        [
+          116646
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The total units sold is 116,646.",
+      "crashed": null,
+      "id": "units_sold",
+      "difficulty": "trap",
+      "question": "How many units were sold in total (sum of qty)?",
+      "expected": [
+        [
+          116646
+        ]
+      ],
+      "correct": true,
+      "seconds": 58.2
+    },
+    {
+      "sql": "SELECT AVG(amount) FROM orders WHERE status_group = 'Delivered'",
+      "got": [
+        [
+          648.4758874865269
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "The average amount for delivered order lines is 648.4758874865269.",
+      "crashed": null,
+      "id": "avg_amount_delivered",
+      "difficulty": "medium",
+      "question": "What is the average amount for delivered order lines?",
+      "expected": [
+        [
+          648.48
+        ]
+      ],
+      "correct": true,
+      "seconds": 14.7
+    },
+    {
+      "sql": "WITH stats AS (\n    SELECT\n        COUNT(*) AS total,\n        SUM(CASE WHEN promotion_ids IS NULL OR promotion_ids = '' THEN 1 ELSE 0 END) AS no_promo\n    FROM orders\n)\nSELECT 100.0 * no_promo / total AS pct_no_promotion\nFROM stats",
+      "got": [
+        [
+          0.0
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "0.0% of order lines had no promotion.",
+      "crashed": null,
+      "id": "no_promo_pct",
+      "difficulty": "medium",
+      "question": "What percentage of order lines had no promotion?",
+      "expected": [
+        [
+          38.11
+        ]
+      ],
+      "correct": false,
+      "seconds": 15.2
+    },
+    {
+      "sql": "WITH state_stats AS (\n    SELECT\n        TRIM(ship_state) AS state,\n        COUNT(*) AS total_lines,\n        SUM(CASE WHEN status_group = 'Returned' THEN 1 ELSE 0 END) AS returned_lines\n    FROM orders\n    WHERE ship_state IS NOT NULL AND TRIM(ship_state) <> ''\n    GROUP BY TRIM(ship_state)\n),\ntop5 AS (\n    SELECT\n        state,\n        total_lines,\n        returned_lines,\n        (returned_lines * 100.0 / total_lines) AS return_pct\n    FROM state_stats\n    ORDER BY total_lines DESC\n    LIMIT 5\n)\nSELECT\n    state,\n    ROUND(return_pct, 2) AS return_percentage\nFROM top5\nORDER BY return_pct DESC\nLIMIT 1",
+      "got": [
+        [
+          "UTTAR PRADESH",
+          2.28
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "Among the top 5 states by order lines, UTTAR PRADESH has the highest share of returned lines at 2.28%.",
+      "crashed": null,
+      "id": "return_rate_state",
+      "difficulty": "hard",
+      "question": "Among the 5 states with the most order lines, which has the highest share of returned lines, and what is the percentage?",
+      "expected": [
+        [
+          "UTTAR PRADESH",
+          2.28
+        ]
+      ],
+      "correct": true,
+      "seconds": 41.9
+    },
+    {
+      "sql": "SELECT COUNT(*) FROM (\n    SELECT order_id\n    FROM orders\n    GROUP BY order_id\n    HAVING COUNT(*) > 1\n) AS multi_line_orders",
+      "got": [
+        [
+          6840
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 6,840 orders that contain more than one order line.",
+      "crashed": null,
+      "id": "multi_line_orders",
+      "difficulty": "hard",
+      "question": "How many orders contain more than one order line?",
+      "expected": [
+        [
+          6840
+        ]
+      ],
+      "correct": true,
+      "seconds": 10.7
+    },
+    {
+      "sql": "SELECT \n    ROUND(\n        100.0 * SUM(CASE WHEN LOWER(ship_service_level) LIKE '%expedited%' THEN 1 ELSE 0 END) / COUNT(*),\n        2\n    ) AS expedited_percentage\nFROM orders",
+      "got": [
+        [
+          68.71
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "68.71% of order lines used Expedited shipping.",
+      "crashed": null,
+      "id": "expedited_share",
+      "difficulty": "medium",
+      "question": "What percentage of order lines used Expedited shipping?",
+      "expected": [
+        [
+          68.71
+        ]
+      ],
+      "correct": true,
+      "seconds": 106.4
+    },
+    {
+      "sql": "SELECT COUNT(*) AS missing_postal_code_count\nFROM orders\nWHERE ship_postal_code IS NULL",
+      "got": [
+        [
+          0
+        ]
+      ],
+      "attempts": 1,
+      "errors": [],
+      "answer": "There are 0 order lines with a missing postal code.",
+      "crashed": null,
+      "id": "missing_pin",
+      "difficulty": "trap",
+      "question": "How many order lines have a missing postal code?",
+      "expected": [
+        [
+          33
+        ]
+      ],
+      "correct": false,
+      "seconds": 8.0
+    }
+  ]
+}

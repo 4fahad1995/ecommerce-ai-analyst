@@ -46,9 +46,9 @@ DICTIONARY = {
                       "(for example, 5,631 cancelled lines show Unshipped). Use status or "
                       "status_group for the order outcome.",
     "currency": "Currency of the amount. Always INR.",
-    "ship_city": "Delivery city location. NULL when the delivery location is missing",
-    "ship_state": "Delivery state location. NULL when the delivery location is missing",
-    "ship_country": "Delivery country location. NULL when the delivery location is missing",
+    "ship_city": "Delivery city, stored in uppercase (for example 'PUNE'). NULL when the delivery location is missing.",
+    "ship_state": "Delivery state, stored in uppercase (for example 'MAHARASHTRA', 'RAJASTHAN'). NULL when the delivery location is missing.",
+    "ship_country": "Delivery country code (for example 'IN'). NULL when the delivery location is missing.",
     "promotion_ids": "Promotions applied. 'No Promotion' if none. Free-text, can contain several promotions.",
     "b2b": "True for business-to-business orders."
 }
