@@ -43,7 +43,7 @@ def ask_with_retry(question, prompt, ask, tries=6):
         try:
             return ask(question, prompt)
         except Exception as e:
-            if any(code in str(e) for code in ("429", "502", "503", "504")) and n < tries - 1:
+            if any(code in repr(e) for code in ("429", "502", "503", "504")) and n < tries - 1:
                 wait = 15 * (n + 1)
                 print(f"   API error, waiting {wait}s")
                 time.sleep(wait)
@@ -52,22 +52,35 @@ def ask_with_retry(question, prompt, ask, tries=6):
 
 def main():
     from agent import BARE_PROMPT, MODEL, SQL_PROMPT, ask
+    from agent_mcp import TOOLS_PROMPT, ask_tools, ask_tools_bare
 
-    prompt = BARE_PROMPT if VARIANT == "bare" else SQL_PROMPT
+    if VARIANT == "bare":
+        prompt, agent_fn = BARE_PROMPT, ask
+    elif VARIANT == "tools":
+        prompt, agent_fn = TOOLS_PROMPT, ask_tools
+    elif VARIANT == "tools_bare":
+        prompt, agent_fn = TOOLS_PROMPT, ask_tools_bare
+    else:
+        prompt, agent_fn = SQL_PROMPT, ask
+
     print(f"questions: {QUESTIONS.name} | variant: {VARIANT} | prompt starts: "
           f"{prompt[:50]!r}")
 
     questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    only = sys.argv[3].split(",") if len(sys.argv) > 3 else None
+    if only:
+        questions = [q for q in questions if q["id"] in only]
     results = []
 
     for i, q in enumerate(questions, 1):
         start = time.time()
         try:
-            r = ask_with_retry(q["question"], prompt, ask)
+            r = ask_with_retry(q["question"], prompt, agent_fn)
             got = [list(row) for row in r["rows"]]
             ok = result_matches(q["expected_result"], got)
             entry = {"sql": r["sql"], "got": got, "attempts": r["attempts"],
-                     "errors": r["errors"], "answer": r["answer"], "crashed": None}
+                     "errors": r["errors"], "answer": r["answer"], "crashed": None,
+                     "tool_calls": r.get("tool_calls", [])}
         except Exception as e:  # API or other unexpected failure
             ok = False
             entry = {"sql": "", "got": [], "attempts": 0, "errors": [],

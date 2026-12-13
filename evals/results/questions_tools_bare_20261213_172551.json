@@ -1,0 +1,93 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "variant": "tools_bare",
+  "accuracy": 1.0,
+  "results": [
+    {
+      "sql": "SELECT COUNT(*) AS b2b_order_lines FROM orders WHERE b2b = true",
+      "got": [
+        [
+          871
+        ]
+      ],
+      "attempts": 3,
+      "errors": [],
+      "answer": "There are **871** order lines marked as business-to-business (where the `b2b` column is `true`).",
+      "crashed": null,
+      "tool_calls": [
+        {
+          "name": "describe_table",
+          "args": {},
+          "failed": false
+        },
+        {
+          "name": "distinct_values",
+          "args": {
+            "column": "b2b"
+          },
+          "failed": false
+        },
+        {
+          "name": "run_sql",
+          "args": {
+            "query": "SELECT COUNT(*) AS b2b_order_lines FROM orders WHERE b2b = true"
+          },
+          "failed": false
+        }
+      ],
+      "id": "b2b_lines",
+      "difficulty": "easy",
+      "question": "How many order lines are business-to-business?",
+      "expected": [
+        [
+          871
+        ]
+      ],
+      "correct": true,
+      "seconds": 14.8
+    },
+    {
+      "sql": "SELECT COUNT(*) AS easy_ship_order_lines FROM orders WHERE fulfilled_by = 'Easy Ship'",
+      "got": [
+        [
+          39277
+        ]
+      ],
+      "attempts": 3,
+      "errors": [],
+      "answer": "There are **39,277 order lines** fulfilled by Easy Ship.",
+      "crashed": null,
+      "tool_calls": [
+        {
+          "name": "describe_table",
+          "args": {},
+          "failed": false
+        },
+        {
+          "name": "distinct_values",
+          "args": {
+            "column": "fulfilled_by"
+          },
+          "failed": false
+        },
+        {
+          "name": "run_sql",
+          "args": {
+            "query": "SELECT COUNT(*) AS easy_ship_order_lines FROM orders WHERE fulfilled_by = 'Easy Ship'"
+          },
+          "failed": false
+        }
+      ],
+      "id": "easyship_lines",
+      "difficulty": "easy",
+      "question": "How many order lines were fulfilled by Easy Ship?",
+      "expected": [
+        [
+          39277
+        ]
+      ],
+      "correct": true,
+      "seconds": 262.0
+    }
+  ]
+}

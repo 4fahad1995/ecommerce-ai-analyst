@@ -1,0 +1,95 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "variant": "tools_bare",
+  "accuracy": 1.0,
+  "results": [
+    {
+      "sql": "SELECT size, COUNT(*) as order_lines\nFROM orders\nGROUP BY size\nORDER BY order_lines DESC\nLIMIT 1",
+      "got": [
+        [
+          "M",
+          22709
+        ]
+      ],
+      "attempts": 3,
+      "errors": [],
+      "answer": "The most common size ordered is **M**, with **22,709 order lines**.",
+      "crashed": null,
+      "tool_calls": [
+        {
+          "name": "describe_table",
+          "args": {},
+          "failed": false
+        },
+        {
+          "name": "distinct_values",
+          "args": {
+            "column": "size"
+          },
+          "failed": false
+        },
+        {
+          "name": "run_sql",
+          "args": {
+            "query": "SELECT size, COUNT(*) as order_lines\nFROM orders\nGROUP BY size\nORDER BY order_lines DESC\nLIMIT 1"
+          },
+          "failed": false
+        }
+      ],
+      "id": "h_common_size",
+      "difficulty": "medium",
+      "question": "What is the most common size ordered, by number of order lines?",
+      "expected": [
+        [
+          "M",
+          22709
+        ]
+      ],
+      "correct": true,
+      "seconds": 11.0
+    },
+    {
+      "sql": "SELECT COUNT(*) as order_lines_count FROM orders WHERE ship_state = 'KARNATAKA'",
+      "got": [
+        [
+          17325
+        ]
+      ],
+      "attempts": 3,
+      "errors": [],
+      "answer": "There are **17,325 order lines** with Karnataka as the delivery state.",
+      "crashed": null,
+      "tool_calls": [
+        {
+          "name": "describe_table",
+          "args": {},
+          "failed": false
+        },
+        {
+          "name": "distinct_values",
+          "args": {
+            "column": "ship_state"
+          },
+          "failed": false
+        },
+        {
+          "name": "run_sql",
+          "args": {
+            "query": "SELECT COUNT(*) as order_lines_count FROM orders WHERE ship_state = 'KARNATAKA'"
+          },
+          "failed": false
+        }
+      ],
+      "id": "h_karnataka",
+      "difficulty": "easy",
+      "question": "How many order lines have Karnataka as the delivery state?",
+      "expected": [
+        [
+          17325
+        ]
+      ],
+      "correct": true,
+      "seconds": 196.2
+    }
+  ]
+}
