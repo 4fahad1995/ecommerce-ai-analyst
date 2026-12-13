@@ -39,22 +39,28 @@ verified reference result. Two question sets:
 - **Dev set (24 questions):** used while tuning the prompt.
 - **Held-out set (22 questions):** written afterwards, with different wording and columns.
 
-| Prompt | Dev set | Held-out set |
-|--------|---------|--------------|
-| Bare (column names and types only) | 67-83% (4 runs) | 82% (1 run) |
-| Full (data dictionary + rules) | 100% | 100% |
+| Setup | Dev set (24) | Held-out set (22) |
+|-------|--------------|-------------------|
+| Bare prompt (column names and types only) | 67-83% (4 runs) | 82% (1 run) |
+| Bare prompt + MCP tools, no dictionary | 87.5% (1 run) | 86% (1 run) |
+| Bare prompt + MCP tools + dictionary via tool | 87.5% (1 run) | 86% (1 run, 2 API crashes) |
+| Full prompt (dictionary + rules) | 100% (3 runs) | 100% (2 runs) |
 
-**What failed without the dictionary:** the generated queries ran without errors
-and returned confident wrong numbers (usually 0). Causes were data conventions the
-model cannot guess: state names stored in uppercase, `'Shipped - Delivered to Buyer'`
-versus the `status_group` value `'Delivered'`, no promotion stored as the text
-`'No Promotion'`, and a missing postal code stored as 0. A retry loop cannot catch
-these, because nothing raises an error.
+Scoring is strict execution accuracy: the agent's final SQL result must match the
+verified reference. A lenient score (right answer in the first row, extra rows
+ignored) is also tracked and adds 0-2 questions per run.
 
-**Notes:** API rate-limit and server errors are retried and reported separately from
-wrong answers. Some dev-set bare runs included crashes counted as failures. The
-held-out set shares the dataset and some trap types with the dev set, and held-out
-bare was run once.
+**Findings:**
+- Without tools or a dictionary, failures were data conventions the model cannot
+  guess (uppercase state names, 'No Promotion' stored as text, full status names).
+  These returned confident wrong numbers (usually 0) and raised no errors, so the
+  retry loop could not catch them.
+- An MCP `distinct_values` tool let the agent look up stored values before
+  filtering, recovering most of those failures without any hand-written rules.
+- Conventions a lookup cannot reveal (a missing postal code stored as 0, returns
+  recorded in `status_group`) still needed explicit rules, which is why the full
+  prompt scored highest.
 
-## Limitations
-[what it gets wrong, what you'd do next]
+**Limits:** small question sets (a one-question difference is about 4%), mostly
+single runs, and the held-out set shares a dataset with the dev set. API rate
+limits and server errors are retried and reported separately from wrong answers.
