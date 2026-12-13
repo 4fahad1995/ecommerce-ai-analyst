@@ -8,8 +8,8 @@ The script `clean_data.py` reproduces every step below from the raw file.
 - **Dataset:** E-Commerce Sales Dataset (Kaggle, `thedevastator/unlock-profits-with-e-commerce-sales-data`)
 - **File used:** `Amazon Sale Report.csv` (order-level data)
 - **Link:** https://www.kaggle.com/datasets/thedevastator/unlock-profits-with-e-commerce-sales-data
-- **License:** TODO: copy from the Kaggle page
-- **Dataset version / download date:** TODO
+- **License:** Other
+- **Dataset version / download date:** Downloaded: 2026-12-08. Files in the download are dated 2022-12-03.
 - **Raw size:** 128,975 rows, 24 columns
 - **Final size:** 128,969 rows, 23 columns, 120,378 distinct orders
 - **Date range:** 2022-03-31 to 2022-06-29
